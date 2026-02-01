@@ -1,0 +1,106 @@
+{
+  "design_system": {
+    "typography": {
+      "font_family": {
+        "heading": "Space Mono, monospace",
+        "body": "Manrope, sans-serif",
+        "mono": "Space Mono, monospace"
+      },
+      "scale": {
+        "h1": "text-5xl md:text-7xl font-bold tracking-tighter",
+        "h2": "text-4xl md:text-5xl font-bold tracking-tight",
+        "h3": "text-2xl md:text-3xl font-semibold",
+        "body": "text-base md:text-lg leading-relaxed",
+        "caption": "text-sm font-medium uppercase tracking-widest"
+      }
+    },
+    "colors": {
+      "theme": "light",
+      "palette": {
+        "background": {
+          "default": "#FDFDFD",
+          "subtle": "#F4F4F0",
+          "dark": "#0A0A0A"
+        },
+        "foreground": {
+          "default": "#1A1A1A",
+          "muted": "#666666",
+          "inverse": "#FFFFFF"
+        },
+        "primary": {
+          "default": "#000000",
+          "foreground": "#FFFFFF"
+        },
+        "accent": {
+          "iridescent_gradient": "linear-gradient(135deg, #FFD1FF 0%, #D1F4FF 50%, #E0E0E0 100%)",
+          "retro_border": "#E5E5E5",
+          "highlight": "#F0F0F0"
+        }
+      }
+    },
+    "visual_enhancers": {
+      "borders": "1px solid #E5E5E5",
+      "radius": {
+        "default": "0px",
+        "button": "2px",
+        "card": "0px"
+      },
+      "shadows": {
+        "retro": "4px 4px 0px 0px rgba(0,0,0,0.1)",
+        "subtle": "0 1px 2px 0 rgba(0, 0, 0, 0.05)"
+      },
+      "effects": {
+        "glass": "backdrop-blur-md bg-white/70 border border-white/20",
+        "iridescent_text": "bg-clip-text text-transparent bg-gradient-to-r from-pink-300 via-purple-300 to-cyan-300",
+        "grain": "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E\")"
+      }
+    },
+    "layout": {
+      "grid": "grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-12",
+      "container": "max-w-7xl mx-auto px-6 md:px-12",
+      "spacing": {
+        "section": "py-24 md:py-32",
+        "element": "mb-6"
+      }
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-black text-white font-mono text-sm uppercase tracking-wider px-8 py-4 hover:bg-gray-900 transition-all rounded-sm shadow-[4px_4px_0px_0px_rgba(0,0,0,0.1)] hover:translate-y-[-2px] hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,0.1)]",
+      "secondary": "bg-white text-black border border-gray-200 font-mono text-sm uppercase tracking-wider px-8 py-4 hover:bg-gray-50 transition-all rounded-sm"
+    },
+    "cards": {
+      "feature": "bg-white border border-gray-100 p-8 hover:border-gray-300 transition-colors relative overflow-hidden group",
+      "testimonial": "bg-[#F9F9F7] p-8 border-l-2 border-black"
+    },
+    "inputs": {
+      "default": "bg-transparent border-b border-gray-300 focus:border-black outline-none py-3 px-0 font-mono text-lg w-full transition-colors placeholder:text-gray-400"
+    }
+  },
+  "assets": {
+    "logo_url": "https://customer-assets.emergentagent.com/job_2b8d7f47-55ae-4151-928e-91c66ed8b422/artifacts/vbb2gy51_WhatsApp%20Image%202026-02-01%20at%2022.53.20.jpeg",
+    "images": {
+      "hero_abstract": "https://images.unsplash.com/photo-1754341669892-27a96743d526?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NTZ8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGhvbG9ncmFwaGljJTIwZGF0YSUyMHZpc3VhbGl6YXRpb24lMjB3aGl0ZSUyMGJhY2tncm91bmR8ZW58MHx8fHwxNzY5OTg3MTU2fDA&ixlib=rb-4.1.0&q=85",
+      "feature_tech": "https://images.unsplash.com/photo-1537655949728-d4e1c7c7bf90?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2MzR8MHwxfHNlYXJjaHwxfHxtaW5pbWFsaXN0JTIwdGVjaCUyMHdvcmtzcGFjZSUyMG9mZi13aGl0ZXxlbnwwfHx8fDE3Njk5ODcxNjJ8MA&ixlib=rb-4.1.0&q=85",
+      "portrait_example": "https://images.unsplash.com/photo-1676542592529-f19af3c3e856?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNTl8MHwxfHNlYXJjaHwyfHxmdXR1cmlzdGljJTIwaHVtYW4lMjBwb3J0cmFpdCUyMHN0dWRpbyUyMGxpZ2h0aW5nfGVufDB8fHx8MTc2OTk4NzE1M3ww&ixlib=rb-4.1.0&q=85"
+    }
+  },
+  "instructions_to_main_agent": [
+    "CRITICAL: Use 'Space Mono' for all headings and 'Manrope' for body text. Import these fonts from Google Fonts in index.css.",
+    "AESTHETIC: Combine 'Clean Modern' (generous whitespace, grid alignment) with 'Retro Tech' (mono fonts, sharp borders, raw inputs).",
+    "COLORS: Strictly follow the Off-White (#FDFDFD) background. Do NOT use pure white (#FFFFFF) for the main background. Use Iridescent gradients sparingly for accents (text clips, borders).",
+    "LAYOUT: Use the 'Bento Grid' for features. Avoid standard 3-column layouts. Make it asymmetric.",
+    "NO PRICING: Do not build a pricing section.",
+    "AUTH: Sign up must lead to the Dashboard. Contact Us must be a Waitlist form.",
+    "LOGO: Use the provided logo URL in the Navbar.",
+    "COMPONENTS: Use Shadcn UI for complex interactions (Dialog, Dropdown) but style them to match the Retro Tech theme (square corners, mono fonts).",
+    "ANIMATION: Add subtle 'glitch' effects on hover for buttons or links. Use smooth fade-ins for sections."
+  ],
+  "universal_guidelines": [
+    "Do not use generic centered layouts.",
+    "Create depth through layered design elements.",
+    "Every interaction needs micro-animations.",
+    "Use 2-3x more spacing than feels comfortable.",
+    "All interactive elements MUST include data-testid attributes."
+  ]
+}
