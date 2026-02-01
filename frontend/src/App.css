@@ -1,34 +1,165 @@
-.App-logo {
-    height: 40vmin;
-    pointer-events: none;
+/* CloneOS Custom Styles */
+
+/* Logo styling */
+.logo-gradient {
+    background: linear-gradient(135deg, #FFD1FF 0%, #A855F7 50%, #60A5FA 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-    .App-logo {
-        animation: App-logo-spin infinite 20s linear;
+/* Hero section */
+.hero-gradient {
+    background: radial-gradient(ellipse at top, rgba(255, 209, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at bottom right, rgba(209, 244, 255, 0.1) 0%, transparent 50%);
+}
+
+/* Bento grid for features */
+.bento-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 1.5rem;
+}
+
+.bento-item-large {
+    grid-column: span 8;
+}
+
+.bento-item-small {
+    grid-column: span 4;
+}
+
+.bento-item-medium {
+    grid-column: span 6;
+}
+
+@media (max-width: 768px) {
+    .bento-item-large,
+    .bento-item-small,
+    .bento-item-medium {
+        grid-column: span 12;
     }
 }
 
-.App-header {
-    background-color: #0f0f10;
+/* Section transitions */
+section {
+    opacity: 1;
+}
+
+/* Navigation sticky */
+.nav-sticky {
+    backdrop-filter: blur(12px);
+    background: rgba(253, 253, 253, 0.8);
+}
+
+/* FAQ accordion */
+.faq-item {
+    border-bottom: 1px solid var(--accent-border);
+}
+
+.faq-item:last-child {
+    border-bottom: none;
+}
+
+/* Dashboard sidebar */
+.dashboard-sidebar {
+    width: 280px;
     min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: calc(10px + 2vmin);
-    color: white;
+    border-right: 1px solid var(--accent-border);
 }
 
-.App-link {
-    color: #61dafb;
+/* Stat card */
+.stat-card {
+    position: relative;
+    overflow: hidden;
 }
 
-@keyframes App-logo-spin {
-    from {
-        transform: rotate(0deg);
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #FFD1FF 0%, #D1F4FF 50%, #E0E0E0 100%);
+}
+
+/* Activity timeline */
+.activity-item {
+    position: relative;
+    padding-left: 2rem;
+}
+
+.activity-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.5rem;
+    width: 8px;
+    height: 8px;
+    background: #000;
+    border-radius: 50%;
+}
+
+.activity-item::after {
+    content: '';
+    position: absolute;
+    left: 3px;
+    top: 1.25rem;
+    width: 2px;
+    height: calc(100% - 0.5rem);
+    background: var(--accent-border);
+}
+
+.activity-item:last-child::after {
+    display: none;
+}
+
+/* Marquee for logos */
+@keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+    animation: marquee 30s linear infinite;
+}
+
+/* Floating animation */
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+    animation: float 3s ease-in-out infinite;
+}
+
+/* Pulse dot */
+.pulse-dot {
+    position: relative;
+}
+
+.pulse-dot::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    background: inherit;
+    border-radius: inherit;
+    animation: pulse-ring 1.5s ease-out infinite;
+}
+
+@keyframes pulse-ring {
+    0% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
     }
-    to {
-        transform: rotate(360deg);
+    100% {
+        transform: translate(-50%, -50%) scale(2);
+        opacity: 0;
     }
 }
