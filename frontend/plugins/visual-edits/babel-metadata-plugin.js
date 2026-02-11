@@ -861,8 +861,8 @@ const babelMetadataPlugin = ({ types: t }) => {
           }
           if (!localName) return;
 
-          // Search for usages of this component
-          importPath.parentPath.parentPath.traverse({
+          // Search for usages of this component (parentPath is Program; don't use parentPath.parentPath as it's null when AST root is Program)
+          importPath.parentPath.traverse({
             JSXOpeningElement(jsxPath) {
               if (result) return;
 

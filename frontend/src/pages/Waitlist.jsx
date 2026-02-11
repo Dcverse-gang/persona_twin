@@ -4,8 +4,9 @@ import { ArrowLeft, Send, Check } from "lucide-react";
 import axios from "axios";
 import { toast } from "sonner";
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
+// CloneOS-backend info route (e.g. http://localhost:3000 for CloneOS-backend)
+const CLONEOS_API_BASE = process.env.REACT_APP_CLONEOS_BACKEND_URL || "http://localhost:3000";
+const INFO_API = `${CLONEOS_API_BASE}/public/info`;
 const LOGO_URL = "https://customer-assets.emergentagent.com/job_2b8d7f47-55ae-4151-928e-91c66ed8b422/artifacts/vbb2gy51_WhatsApp%20Image%202026-02-01%20at%2022.53.20.jpeg";
 
 export default function Waitlist() {
@@ -30,11 +31,16 @@ export default function Waitlist() {
     setLoading(true);
 
     try {
-      await axios.post(`${API}/waitlist`, formData);
+      await axios.post(INFO_API, {
+        fullName: formData.name,
+        email: formData.email,
+        company: formData.company || undefined,
+        useCase: formData.message || undefined,
+      });
       setSubmitted(true);
       toast.success("You're on the list!");
     } catch (error) {
-      const message = error.response?.data?.detail || "Failed to join waitlist";
+      const message = error.response?.data?.error || error.response?.data?.message || "Failed to join waitlist";
       toast.error(message);
     } finally {
       setLoading(false);
